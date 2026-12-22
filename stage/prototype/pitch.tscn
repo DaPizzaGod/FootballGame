@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6qr5x"]
 size = Vector2(1973, 250)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhmv4"]
+size = Vector2(160, 344)
+
 [node name="Pitch" type="Node2D" unique_id=1963958657]
 script = ExtResource("1_p5mh1")
 
@@ -13,9 +16,26 @@ script = ExtResource("1_p5mh1")
 position = Vector2(960, 540)
 texture = ExtResource("2_6qr5x")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="BG" unique_id=1960186832]
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1960186832]
+position = Vector2(960, 540)
 collision_mask = 7
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BG/StaticBody2D" unique_id=124962441]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=124962441]
 position = Vector2(9.5, 467)
 shape = SubResource("RectangleShape2D_6qr5x")
+
+[node name="GoalA" type="Area2D" parent="." unique_id=1790213871]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalA" unique_id=1778151909]
+position = Vector2(70, 708)
+shape = SubResource("RectangleShape2D_uhmv4")
+
+[node name="GoalA" type="Area2D" parent="GoalA" unique_id=1837877016]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalA/GoalA" unique_id=381328251]
+position = Vector2(1846, 710)
+shape = SubResource("RectangleShape2D_uhmv4")
