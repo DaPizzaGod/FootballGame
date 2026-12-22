@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://4t8qng47bicg"]
+
+[ext_resource type="Script" uid="uid://c26vs2dc4xt0y" path="res://stage/prototype/pitch.gd" id="1_p5mh1"]
+[ext_resource type="Texture2D" uid="uid://bur004b7y00dh" path="res://stage/prototype/upscaled_pitch.png" id="2_6qr5x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qr5x"]
+size = Vector2(1973, 250)
+
+[node name="Pitch" type="Node2D" unique_id=1963958657]
+script = ExtResource("1_p5mh1")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=2114568031]
+position = Vector2(960, 540)
+texture = ExtResource("2_6qr5x")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="BG" unique_id=1960186832]
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BG/StaticBody2D" unique_id=124962441]
+position = Vector2(9.5, 467)
+shape = SubResource("RectangleShape2D_6qr5x")
