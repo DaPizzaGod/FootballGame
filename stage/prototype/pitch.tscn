@@ -78,6 +78,8 @@ shape = SubResource("RectangleShape2D_uhmv4")
 
 [node name="Player" parent="." unique_id=85011430 instance=ExtResource("3_uhmv4")]
 position = Vector2(532, 428)
+kick_strength = 21.0
+ball_radius = 3.5
 
 [node name="Ball" parent="." unique_id=985653810 instance=ExtResource("4_lm2xj")]
 position = Vector2(1036, 274)
