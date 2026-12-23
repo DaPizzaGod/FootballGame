@@ -62,7 +62,7 @@ shape = SubResource("RectangleShape2D_uhmv4")
 position = Vector2(125, 75)
 
 [node name="Ball" parent="." unique_id=985653810 instance=ExtResource("4_lm2xj")]
-position = Vector2(1036, 274)
+position = Vector2(203, 72)
 
 [connection signal="body_entered" from="GoalA" to="." method="_on_goal_a_body_entered"]
 [connection signal="body_entered" from="GoalA/GoalB" to="." method="_on_goal_b_body_entered"]

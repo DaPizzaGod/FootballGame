@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://60s0s3cnr005" path="res://entities/prototype/player/player.gd" id="1_r2bvf"]
 [ext_resource type="Texture2D" uid="uid://kqgcj5rxomna" path="res://entities/prototype/player/downscaled_player.png" id="2_hsdm8"]
-[ext_resource type="Texture2D" uid="uid://b6aymdv4pkhuh" path="res://entities/prototype/ball/ball.png" id="3_hsdm8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_14ae4"]
 radius = 4.0
-height = 10.0
+height = 11.0
 
 [node name="Player" type="CharacterBody2D" unique_id=85011430 groups=["Player"]]
 collision_layer = 2
@@ -18,12 +17,8 @@ ball_radius = 21.0
 
 [node name="Player" type="Sprite2D" parent="." unique_id=656766271]
 texture = ExtResource("2_hsdm8")
+offset = Vector2(0, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=858835018]
-position = Vector2(0, 1)
+position = Vector2(0, 0.5)
 shape = SubResource("CapsuleShape2D_14ae4")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1819509788]
-modulate = Color(1, 0, 0, 1)
-scale = Vector2(0.01, 0.01)
-texture = ExtResource("3_hsdm8")

@@ -8,7 +8,6 @@ const JUMP_BUFFER_WINDOW = 0.15
 var jump_buffer_timer:float = 0.0
 @export var kick_strength: float 
 @export var ball_radius: float
-@onready var marker:Sprite2D = $Sprite2D
 
 
 func _physics_process(delta: float) -> void:
@@ -39,7 +38,6 @@ func _physics_process(delta: float) -> void:
 	for i in get_slide_collision_count():
 		var c = get_slide_collision(i) 
 		if c.get_collider().is_in_group("Ball"):
-			marker.global_position = c.get_collider().global_position
 			hit_ball(c)
 			
 

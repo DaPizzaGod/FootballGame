@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bjsx47lta410a"]
 
-[ext_resource type="Texture2D" uid="uid://b6aymdv4pkhuh" path="res://entities/prototype/ball/ball.png" id="1_14ae4"]
+[ext_resource type="Texture2D" uid="uid://dulx0m77dfxs5" path="res://entities/prototype/ball/downscaled_ball.png" id="1_14ae4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_73j8v"]
 friction = 0.7
 bounce = 0.75
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_44r51"]
-radius = 21.0
+radius = 3.5
 
 [node name="Ball" type="RigidBody2D" unique_id=985653810 groups=["Ball"]]
 collision_layer = 4
