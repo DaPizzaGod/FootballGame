@@ -8,12 +8,13 @@ for i in sys.argv:
         continue
 
     im = Image.open(i)
-    new_im = im.resize((im.size[0] * scale_factor,im.size[1] * scale_factor),
+    new_im = im.resize((int(im.size[0] / scale_factor),
+                        int(im.size[1] / scale_factor)),
                        resample=Image.Resampling.NEAREST)
     print(im.size)
     print(new_im.size)
 
-    new_im.save("upscaled_" + i)
+    new_im.save("downscaled_" + i)
 
 
 
