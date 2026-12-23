@@ -9,9 +9,10 @@ bounce = 0.5
 [sub_resource type="CircleShape2D" id="CircleShape2D_44r51"]
 radius = 21.0
 
-[node name="Ball" type="RigidBody2D" unique_id=985653810]
+[node name="Ball" type="RigidBody2D" unique_id=985653810 groups=["Ball"]]
 collision_layer = 4
 collision_mask = 11
+mass = 0.4
 physics_material_override = SubResource("PhysicsMaterial_73j8v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=972072626]

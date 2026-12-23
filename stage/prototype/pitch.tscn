@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://ec361uqq7bk3" path="res://entities/prototype/player/player.tscn" id="3_uhmv4"]
 [ext_resource type="PackedScene" uid="uid://bjsx47lta410a" path="res://entities/prototype/ball/ball.tscn" id="4_lm2xj"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rnq5r"]
+size = Vector2(217.78894, 250)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lm2xj"]
 size = Vector2(1973, 250)
 
@@ -12,6 +15,9 @@ size = Vector2(1973, 250)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6qr5x"]
 size = Vector2(1973, 250)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14ae4"]
+size = Vector2(217.78894, 250)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uhmv4"]
 size = Vector2(160, 344)
@@ -26,6 +32,12 @@ texture = ExtResource("2_6qr5x")
 position = Vector2(960, 540)
 collision_mask = 7
 
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Ground" unique_id=213927450]
+position = Vector2(967, 365.00003)
+rotation = 0.7853982
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_rnq5r")
+
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground" unique_id=1731258718]
 position = Vector2(1087, 11)
 rotation = 1.5707964
@@ -39,6 +51,12 @@ shape = SubResource("RectangleShape2D_73j8v")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=124962441]
 position = Vector2(9.5, 467)
 shape = SubResource("RectangleShape2D_6qr5x")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Ground" unique_id=2085760500]
+position = Vector2(-997.00006, 373)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_14ae4")
 
 [node name="GoalA" type="Area2D" parent="." unique_id=1790213871]
 collision_layer = 8
@@ -59,5 +77,5 @@ shape = SubResource("RectangleShape2D_uhmv4")
 [node name="Player" parent="." unique_id=85011430 instance=ExtResource("3_uhmv4")]
 position = Vector2(532, 428)
 
-[node name="Ball" parent="." unique_id=985653810 groups=["Ball"] instance=ExtResource("4_lm2xj")]
+[node name="Ball" parent="." unique_id=985653810 instance=ExtResource("4_lm2xj")]
 position = Vector2(1036, 274)

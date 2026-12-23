@@ -6,7 +6,7 @@ const JUMP_VELOCITY = -400.0
 const JUMP_BUFFER_WINDOW = 0.15
 
 var jump_buffer_timer:float = 0.0
-var kick_strength: float = 80.0
+var kick_strength: float = 130.0
 
 
 
