@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwwabaqc0rxtw"
-path="res://.godot/imported/upscaled_pitch.png-64206f3fdece20d8d39fef6c20c9836c.ctex"
+uid="uid://dulx0m77dfxs5"
+path="res://.godot/imported/downscaled_ball.png-d2f2f7c1c18e86185e13fa1ad2052573.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://upscaled_pitch.png"
-dest_files=["res://.godot/imported/upscaled_pitch.png-64206f3fdece20d8d39fef6c20c9836c.ctex"]
+source_file="res://entities/prototype/ball/downscaled_ball.png"
+dest_files=["res://.godot/imported/downscaled_ball.png-d2f2f7c1c18e86185e13fa1ad2052573.ctex"]
 
 [params]
 
