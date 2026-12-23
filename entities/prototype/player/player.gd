@@ -1,15 +1,14 @@
 extends CharacterBody2D
 
-
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
-const JUMP_BUFFER_WINDOW = 0.15
-
-var jump_buffer_timer:float = 0.0
+@export_group("Movement")
+@export var speed: float 
+@export var jump_velocity: float 
+@export_range(0, 1) var jump_buffer_window: float
+@export_group("Kick Settings")
 @export var kick_strength: float 
 @export var ball_radius: float
-@onready var marker:Sprite2D = $Sprite2D
 
+var jump_buffer_timer:float = 0.0
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -18,28 +17,27 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("w"):
-		jump_buffer_timer = JUMP_BUFFER_WINDOW
+		jump_buffer_timer = jump_buffer_window
 
 	jump_buffer_timer -= delta 
 
 	if jump_buffer_timer > 0 and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = jump_velocity
 		jump_buffer_timer = 0 
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("a", "d")
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, speed)
 
 	move_and_slide()
 
 	for i in get_slide_collision_count():
 		var c = get_slide_collision(i) 
 		if c.get_collider().is_in_group("Ball"):
-			marker.global_position = c.get_collider().global_position
 			hit_ball(c)
 			
 
