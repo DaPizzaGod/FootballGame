@@ -127,6 +127,7 @@ s={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+2d/default_gravity=163.0
 
 [rendering]
 

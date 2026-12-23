@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
-const JUMP_BUFFER_WINDOW = 0.15
+@export var speed: float 
+@export var jump_velocity: float 
+@export_range(0, 1) var jump_buffer_window: float
 
 var jump_buffer_timer:float = 0.0
 @export var kick_strength: float 
@@ -17,21 +17,21 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("w"):
-		jump_buffer_timer = JUMP_BUFFER_WINDOW
+		jump_buffer_timer = jump_buffer_window
 
 	jump_buffer_timer -= delta 
 
 	if jump_buffer_timer > 0 and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = jump_velocity
 		jump_buffer_timer = 0 
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("a", "d")
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, speed)
 
 	move_and_slide()
 
