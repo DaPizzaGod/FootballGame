@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c26vs2dc4xt0y" path="res://stage/prototype/pitch.gd" id="1_p5mh1"]
 [ext_resource type="Texture2D" uid="uid://bur004b7y00dh" path="res://stage/prototype/upscaled_pitch.png" id="2_6qr5x"]
+[ext_resource type="PackedScene" uid="uid://ec361uqq7bk3" path="res://entities/prototype/player/player.tscn" id="3_uhmv4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6qr5x"]
 size = Vector2(1973, 250)
@@ -39,3 +40,6 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GoalA/GoalA" unique_id=381328251]
 position = Vector2(1846, 710)
 shape = SubResource("RectangleShape2D_uhmv4")
+
+[node name="Player" parent="." unique_id=85011430 instance=ExtResource("3_uhmv4")]
+position = Vector2(532, 428)
