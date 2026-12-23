@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://4t8qng47bicg"]
 
-[ext_resource type="Script" uid="uid://c26vs2dc4xt0y" path="res://stage/prototype/pitch.gd" id="1_p5mh1"]
 [ext_resource type="Texture2D" uid="uid://bur004b7y00dh" path="res://stage/prototype/upscaled_pitch.png" id="2_6qr5x"]
 [ext_resource type="PackedScene" uid="uid://ec361uqq7bk3" path="res://entities/prototype/player/player.tscn" id="3_uhmv4"]
+[ext_resource type="PackedScene" uid="uid://bjsx47lta410a" path="res://entities/prototype/ball/ball.tscn" id="4_lm2xj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lm2xj"]
+size = Vector2(1973, 250)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_73j8v"]
+size = Vector2(1973, 250)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6qr5x"]
 size = Vector2(1973, 250)
@@ -11,7 +17,6 @@ size = Vector2(1973, 250)
 size = Vector2(160, 344)
 
 [node name="Pitch" type="Node2D" unique_id=1963958657]
-script = ExtResource("1_p5mh1")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=2114568031]
 position = Vector2(960, 540)
@@ -20,6 +25,16 @@ texture = ExtResource("2_6qr5x")
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1960186832]
 position = Vector2(960, 540)
 collision_mask = 7
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground" unique_id=1731258718]
+position = Vector2(1087, 11)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_lm2xj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=11616548]
+position = Vector2(-1085, -36)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_73j8v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=124962441]
 position = Vector2(9.5, 467)
@@ -43,3 +58,6 @@ shape = SubResource("RectangleShape2D_uhmv4")
 
 [node name="Player" parent="." unique_id=85011430 instance=ExtResource("3_uhmv4")]
 position = Vector2(532, 428)
+
+[node name="Ball" parent="." unique_id=985653810 groups=["Ball"] instance=ExtResource("4_lm2xj")]
+position = Vector2(1036, 274)

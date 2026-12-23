@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -400.0
 const JUMP_BUFFER_WINDOW = 0.15
 
 var jump_buffer_timer:float = 0.0
+var kick_strength: float = 80.0
 
 
 
@@ -34,3 +35,8 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	for i in get_slide_collision_count():
+		var c = get_slide_collision(i) 
+		if c.get_collider().is_in_group("Ball"):
+			c.get_collider().apply_central_impulse(-c.get_normal() * kick_strength)
+			print("push")
