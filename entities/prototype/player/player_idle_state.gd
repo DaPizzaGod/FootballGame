@@ -1,0 +1,28 @@
+class_name PlayerIdleState
+extends State
+
+signal jump
+signal move
+signal fall
+
+var player: Player
+
+func enter() -> void:
+	player = actor as Player
+	player.velocity.x = move_toward(player.velocity.x, 0, player.speed)
+
+func physics_update(_delta: float) -> void:
+	if not player.is_on_floor():
+		fall.emit()
+
+	if player.jump_buffer_timer > 0 and player.is_on_floor():
+		jump.emit()
+
+
+	var direction := Input.get_axis("a", "d")
+	if not is_zero_approx(direction):
+		move.emit()
+
+
+	player.move_and_slide()
+
