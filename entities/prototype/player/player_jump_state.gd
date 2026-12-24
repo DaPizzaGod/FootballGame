@@ -9,7 +9,7 @@ var player: Player
 func enter() -> void:
 	player = actor as Player
 	player.velocity.y = player.jump_velocity
-	player.jump_buffer_timer = 0.0
+	player.jump_buffer.reset()
 
 
 

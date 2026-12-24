@@ -29,5 +29,5 @@ func physics_update(_delta: float) -> void:
 	if not player.is_on_floor():
 		fall.emit()
 
-	if player.jump_buffer_timer > 0 and player.is_on_floor():
+	if player.jump_buffer.is_buffer() and player.is_on_floor():
 		jump.emit()

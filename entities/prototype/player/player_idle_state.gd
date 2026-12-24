@@ -24,5 +24,5 @@ func physics_update(delta: float) -> void:
 
 	player.move_and_slide()
 
-	if player.jump_buffer_timer > 0 and player.is_on_floor():
+	if player.jump_buffer.is_buffer() and player.is_on_floor():
 		jump.emit()

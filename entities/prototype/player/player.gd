@@ -4,7 +4,6 @@ extends CharacterBody2D
 @export_group("Movement")
 @export var speed: float 
 @export var jump_velocity: float 
-@export_range(0, 1) var jump_buffer_window: float
 
 @export_group("Kick Settings")
 @export var kick_strength: float 
@@ -13,10 +12,12 @@ extends CharacterBody2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var fsm: FiniteStateMachine = $FiniteStateMachine
+@onready var jump_buffer: JumpBuffer = $JumpBuffer
+
+
 
 var ball_manager: BallManager = BallManager.new()
 
-var jump_buffer_timer:float = 0.0
 
 func _ready() -> void:
 	_idle()
@@ -54,15 +55,7 @@ func _fall() -> void:
 	velocity.y = 0.0	
 
 
-func _physics_process(delta: float) -> void:
-	jump_buffer_timer -= delta 
+func _physics_process(_delta: float) -> void:
 
 
 	ball_manager.physics_update()
-
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("w"):
-		jump_buffer_timer = jump_buffer_window
-		
