@@ -18,6 +18,12 @@ var jump_buffer_timer:float = 0.0
 
 func _ready() -> void:
 	_idle()
+	fsm.state_changed.connect(_on_state_changed)
+
+
+func _on_state_changed() -> void:
+	pass
+
 
 func _idle() -> void:
 	var idle_state :State = fsm.change_state(PlayerIdleState) as PlayerIdleState
@@ -35,8 +41,8 @@ func _jump() -> void:
 func _run() -> void:
 	var run_state :State= fsm.change_state(PlayerRunState) as PlayerRunState
 	run_state.jump.connect(_jump, CONNECT_ONE_SHOT)
-	run_state.idle.connect(_jump, CONNECT_ONE_SHOT)
-	run_state.fall.connect(_jump, CONNECT_ONE_SHOT)
+	run_state.idle.connect(_idle, CONNECT_ONE_SHOT)
+	run_state.fall.connect(_fall, CONNECT_ONE_SHOT)
 
 
 func _fall() -> void:
@@ -46,6 +52,7 @@ func _fall() -> void:
 
 func _physics_process(delta: float) -> void:
 	jump_buffer_timer -= delta 
+
 
 
 func _unhandled_input(event: InputEvent) -> void:

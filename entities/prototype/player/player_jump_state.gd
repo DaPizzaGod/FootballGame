@@ -21,7 +21,7 @@ func physics_update(delta: float) -> void:
 	if not is_zero_approx(direction):
 		player.velocity.x = direction * player.speed
 	else:
-		player.velocity.x = move_toward(player.velocity.x, 0.0, player.speed * delta)
+		player.velocity.x = move_toward(player.velocity.x, 0.0, player.speed * 2 * delta)
 		
 
 	player.velocity += player.get_gravity() * delta
