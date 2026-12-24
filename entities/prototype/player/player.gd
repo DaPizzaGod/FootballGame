@@ -34,7 +34,9 @@ func _jump() -> void:
 
 func _run() -> void:
 	var run_state :State= fsm.change_state(PlayerRunState) as PlayerRunState
-	#run_state.jump_pressed.connect(_jump, CONNECT_ONE_SHOT)
+	run_state.jump.connect(_jump, CONNECT_ONE_SHOT)
+	run_state.idle.connect(_jump, CONNECT_ONE_SHOT)
+	run_state.fall.connect(_jump, CONNECT_ONE_SHOT)
 
 
 func _fall() -> void:

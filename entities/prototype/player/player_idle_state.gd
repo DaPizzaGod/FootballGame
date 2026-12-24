@@ -15,8 +15,6 @@ func physics_update(_delta: float) -> void:
 	if not player.is_on_floor():
 		fall.emit()
 
-	if player.jump_buffer_timer > 0 and player.is_on_floor():
-		jump.emit()
 
 
 	var direction := Input.get_axis("a", "d")
@@ -26,3 +24,5 @@ func physics_update(_delta: float) -> void:
 
 	player.move_and_slide()
 
+	if player.jump_buffer_timer > 0 and player.is_on_floor():
+		jump.emit()

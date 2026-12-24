@@ -17,7 +17,7 @@ func physics_update(delta: float) -> void:
 	if not player:
 		return
 	
-	var direction := Input.get_axis("move_left", "move_right")
+	var direction := Input.get_axis("a", "d")
 	if not is_zero_approx(direction):
 		player.velocity.x = direction * player.speed
 	else:
