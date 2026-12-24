@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://60s0s3cnr005" path="res://entities/prototype/player/player.gd" id="1_r2bvf"]
 [ext_resource type="Texture2D" uid="uid://bkgja7nvwmwar" path="res://entities/prototype/player/player.png" id="2_73j8v"]
+[ext_resource type="Script" uid="uid://ucquuihufcbo" path="res://scripts/finite_state_machine.gd" id="3_hsdm8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_14ae4"]
 radius = 24.0
@@ -12,14 +13,18 @@ collision_layer = 2
 collision_mask = 5
 platform_floor_layers = 4294967291
 script = ExtResource("1_r2bvf")
-speed = 300.0
-jump_velocity = -400.0
+speed = 400.0
+jump_velocity = -450.0
 jump_buffer_window = 0.15
 kick_strength = 130.0
 ball_radius = 21.0
 
-[node name="Player" type="Sprite2D" parent="." unique_id=656766271]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=656766271]
 texture = ExtResource("2_73j8v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=858835018]
 shape = SubResource("CapsuleShape2D_14ae4")
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1739914967]
+script = ExtResource("3_hsdm8")
+metadata/_custom_type_script = "uid://ucquuihufcbo"
