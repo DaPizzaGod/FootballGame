@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ddtw8fh0hl7mu"]
+
+[ext_resource type="Texture2D" uid="uid://bkgja7nvwmwar" path="res://entities/prototype/player/player.png" id="1_h44gd"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h44gd"]
+radius = 24.0
+height = 66.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=922737467]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1808583393]
+modulate = Color(0.99999994, 0.12457112, 0.08649365, 1)
+texture = ExtResource("1_h44gd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2033599994]
+shape = SubResource("CapsuleShape2D_h44gd")
