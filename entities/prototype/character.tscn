@@ -4,3 +4,7 @@
 
 [node name="Character" type="CharacterBody2D" unique_id=1731483705]
 script = ExtResource("1_ffxab")
+speed = 400.0
+jump_velocity = -450.0
+kick_strength = 130.0
+ball_radius = 21.0

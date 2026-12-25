@@ -1,41 +1,35 @@
-[gd_scene format=3 uid="uid://ec361uqq7bk3"]
+[gd_scene format=3 uid="uid://cjbsjxt3kvx63"]
 
-[ext_resource type="Shader" uid="uid://cmfifh8euacuk" path="res://entities/prototype/player/player.gdshader" id="1_c8k1s"]
-[ext_resource type="Script" uid="uid://60s0s3cnr005" path="res://entities/prototype/player/player.gd" id="1_r2bvf"]
-[ext_resource type="Texture2D" uid="uid://bkgja7nvwmwar" path="res://entities/prototype/player/player.png" id="2_73j8v"]
-[ext_resource type="Script" uid="uid://ucquuihufcbo" path="res://scripts/finite_state_machine.gd" id="3_hsdm8"]
-[ext_resource type="Script" uid="uid://cf0bipgy8ervf" path="res://entities/prototype/player/jump_buffer.gd" id="4_pwcx5"]
+[ext_resource type="PackedScene" uid="uid://cgt7f4r74mecb" path="res://entities/prototype/character.tscn" id="1_bv6y1"]
+[ext_resource type="Script" uid="uid://60s0s3cnr005" path="res://entities/prototype/player/player.gd" id="2_dqm4n"]
+[ext_resource type="Shader" uid="uid://cmfifh8euacuk" path="res://entities/prototype/player/player.gdshader" id="3_fuv0r"]
+[ext_resource type="Texture2D" uid="uid://bkgja7nvwmwar" path="res://entities/prototype/player/player.png" id="4_amggc"]
+[ext_resource type="Script" uid="uid://ucquuihufcbo" path="res://scripts/finite_state_machine.gd" id="5_p70py"]
+[ext_resource type="Script" uid="uid://cf0bipgy8ervf" path="res://entities/prototype/player/jump_buffer.gd" id="6_picus"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_c8k1s"]
-shader = ExtResource("1_c8k1s")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h010b"]
+shader = ExtResource("3_fuv0r")
 shader_parameter/progress = 1.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_14ae4"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3x52t"]
 radius = 24.0
 height = 66.0
 
-[node name="Player" type="CharacterBody2D" unique_id=85011430 groups=["Player"]]
-collision_layer = 2
-collision_mask = 5
-platform_floor_layers = 4294967291
-script = ExtResource("1_r2bvf")
-speed = 400.0
-jump_velocity = -450.0
-kick_strength = 130.0
-ball_radius = 21.0
+[node name="Player" unique_id=1731483705 instance=ExtResource("1_bv6y1")]
+script = ExtResource("2_dqm4n")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=656766271]
-material = SubResource("ShaderMaterial_c8k1s")
-texture = ExtResource("2_73j8v")
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=1063516963]
+material = SubResource("ShaderMaterial_h010b")
+texture = ExtResource("4_amggc")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=858835018]
-shape = SubResource("CapsuleShape2D_14ae4")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1" unique_id=2061246174]
+shape = SubResource("CapsuleShape2D_3x52t")
 
-[node name="FiniteStateMachine" type="Node" parent="." unique_id=1739914967]
-script = ExtResource("3_hsdm8")
+[node name="FiniteStateMachine" type="Node" parent="." index="2" unique_id=1703141170]
+script = ExtResource("5_p70py")
 metadata/_custom_type_script = "uid://ucquuihufcbo"
 
-[node name="JumpBuffer" type="Node" parent="." unique_id=969815591]
-script = ExtResource("4_pwcx5")
+[node name="JumpBuffer" type="Node" parent="." index="3" unique_id=1525376698]
+script = ExtResource("6_picus")
 input_name = &"w"
 buffer_time = 0.2

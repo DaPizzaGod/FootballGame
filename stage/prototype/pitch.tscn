@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c26vs2dc4xt0y" path="res://stage/prototype/pitch.gd" id="1_p5mh1"]
 [ext_resource type="Texture2D" uid="uid://bur004b7y00dh" path="res://stage/prototype/upscaled_pitch.png" id="2_6qr5x"]
-[ext_resource type="PackedScene" uid="uid://ec361uqq7bk3" path="res://entities/prototype/player/player.tscn" id="3_uhmv4"]
 [ext_resource type="PackedScene" uid="uid://bjsx47lta410a" path="res://entities/prototype/ball/ball.tscn" id="4_lm2xj"]
-[ext_resource type="PackedScene" uid="uid://ddtw8fh0hl7mu" path="res://entities/prototype/enemy/enemy.tscn" id="5_weysx"]
+[ext_resource type="PackedScene" uid="uid://cjbsjxt3kvx63" path="res://entities/prototype/player/player.tscn" id="5_ip0ms"]
+[ext_resource type="PackedScene" uid="uid://dkjnmc83wnauj" path="res://entities/prototype/enemy/enemy.tscn" id="5_weysx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnq5r"]
 size = Vector2(217.78894, 250)
@@ -78,16 +78,14 @@ collision_mask = 4
 position = Vector2(1846, 710)
 shape = SubResource("RectangleShape2D_uhmv4")
 
-[node name="Player" parent="." unique_id=85011430 instance=ExtResource("3_uhmv4")]
-position = Vector2(414, 598)
-kick_strength = 21.0
-ball_radius = 3.5
-
 [node name="Ball" parent="." unique_id=985653810 instance=ExtResource("4_lm2xj")]
 position = Vector2(1132, 619)
 
-[node name="Enemy" parent="." unique_id=922737467 instance=ExtResource("5_weysx")]
-position = Vector2(1552, 608)
+[node name="Player" parent="." unique_id=1731483705 instance=ExtResource("5_ip0ms")]
+position = Vector2(495, 384)
+
+[node name="Enemy" parent="." unique_id=1427930111 instance=ExtResource("5_weysx")]
+position = Vector2(1419, 599)
 
 [connection signal="body_entered" from="GoalA" to="." method="_on_goal_a_body_entered"]
 [connection signal="body_entered" from="GoalA/GoalB" to="." method="_on_goal_b_body_entered"]

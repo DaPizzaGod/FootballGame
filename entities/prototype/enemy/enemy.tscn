@@ -1,21 +1,23 @@
-[gd_scene format=3 uid="uid://ddtw8fh0hl7mu"]
+[gd_scene format=3 uid="uid://dkjnmc83wnauj"]
 
+[ext_resource type="Script" uid="uid://dep5fps2gxyqa" path="res://entities/prototype/enemy/enemy.gd" id="1_fpwsv"]
 [ext_resource type="Texture2D" uid="uid://bkgja7nvwmwar" path="res://entities/prototype/player/player.png" id="1_h44gd"]
+[ext_resource type="PackedScene" uid="uid://cgt7f4r74mecb" path="res://entities/prototype/character.tscn" id="1_u5lvf"]
 
-[sub_resource type="GDScript" id="GDScript_h44gd"]
-script/source = "extends CharacterBody2D
-"
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h44gd"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l2ir5"]
 radius = 24.0
 height = 66.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=922737467]
-script = SubResource("GDScript_h44gd")
+[node name="Enemy" unique_id=1731483705 instance=ExtResource("1_u5lvf")]
+script = ExtResource("1_fpwsv")
+speed = 0.0
+jump_velocity = 0.0
+kick_strength = 0.0
+ball_radius = 0.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1808583393]
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=1421399188]
 modulate = Color(0.99999994, 0.12457112, 0.08649365, 1)
 texture = ExtResource("1_h44gd")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2033599994]
-shape = SubResource("CapsuleShape2D_h44gd")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1" unique_id=1637893776]
+shape = SubResource("CapsuleShape2D_l2ir5")
