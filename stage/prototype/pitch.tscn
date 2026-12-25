@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bur004b7y00dh" path="res://stage/prototype/upscaled_pitch.png" id="2_6qr5x"]
 [ext_resource type="PackedScene" uid="uid://ec361uqq7bk3" path="res://entities/prototype/player/player.tscn" id="3_uhmv4"]
 [ext_resource type="PackedScene" uid="uid://bjsx47lta410a" path="res://entities/prototype/ball/ball.tscn" id="4_lm2xj"]
+[ext_resource type="PackedScene" uid="uid://ddtw8fh0hl7mu" path="res://entities/prototype/enemy/enemy.tscn" id="5_weysx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnq5r"]
 size = Vector2(217.78894, 250)
@@ -78,12 +79,15 @@ position = Vector2(1846, 710)
 shape = SubResource("RectangleShape2D_uhmv4")
 
 [node name="Player" parent="." unique_id=85011430 instance=ExtResource("3_uhmv4")]
-position = Vector2(532, 428)
+position = Vector2(414, 598)
 kick_strength = 21.0
 ball_radius = 3.5
 
 [node name="Ball" parent="." unique_id=985653810 instance=ExtResource("4_lm2xj")]
 position = Vector2(1132, 619)
+
+[node name="Enemy" parent="." unique_id=922737467 instance=ExtResource("5_weysx")]
+position = Vector2(1552, 608)
 
 [connection signal="body_entered" from="GoalA" to="." method="_on_goal_a_body_entered"]
 [connection signal="body_entered" from="GoalA/GoalB" to="." method="_on_goal_b_body_entered"]

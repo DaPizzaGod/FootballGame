@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cgt7f4r74mecb"]
+
+[ext_resource type="Script" uid="uid://c82vrbdku81gp" path="res://entities/prototype/character.gd" id="1_ffxab"]
+
+[node name="Character" type="CharacterBody2D" unique_id=1731483705]
+script = ExtResource("1_ffxab")

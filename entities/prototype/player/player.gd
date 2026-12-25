@@ -1,13 +1,6 @@
-class_name Player
-extends CharacterBody2D
+class_name Player 
+extends Character
 
-@export_group("Movement")
-@export var speed: float 
-@export var jump_velocity: float 
-
-@export_group("Kick Settings")
-@export var kick_strength: float 
-@export var ball_radius: float
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
