@@ -15,7 +15,6 @@ extends CharacterBody2D
 @onready var jump_buffer: JumpBuffer = $JumpBuffer
 
 
-
 var ball_manager: BallManager = BallManager.new()
 
 
@@ -24,6 +23,10 @@ func _ready() -> void:
 	fsm.state_changed.connect(_on_state_changed)
 
 	ball_manager.player = self
+
+	sprite_2d.material.set_shader_parameter("progress", 0.0)
+	var spawn_tween : Tween = create_tween()
+	spawn_tween.tween_property(sprite_2d.material, "shader_parameter/progress", 1, 1).set_ease(Tween.EASE_IN_OUT)
 
 
 func _on_state_changed() -> void:

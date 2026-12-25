@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://ec361uqq7bk3"]
 
+[ext_resource type="Shader" uid="uid://cmfifh8euacuk" path="res://entities/prototype/player/player.gdshader" id="1_c8k1s"]
 [ext_resource type="Script" uid="uid://60s0s3cnr005" path="res://entities/prototype/player/player.gd" id="1_r2bvf"]
 [ext_resource type="Texture2D" uid="uid://bkgja7nvwmwar" path="res://entities/prototype/player/player.png" id="2_73j8v"]
 [ext_resource type="Script" uid="uid://ucquuihufcbo" path="res://scripts/finite_state_machine.gd" id="3_hsdm8"]
 [ext_resource type="Script" uid="uid://cf0bipgy8ervf" path="res://entities/prototype/player/jump_buffer.gd" id="4_pwcx5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c8k1s"]
+shader = ExtResource("1_c8k1s")
+shader_parameter/progress = 0.950000045125
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_14ae4"]
 radius = 24.0
@@ -20,6 +25,7 @@ kick_strength = 130.0
 ball_radius = 21.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=656766271]
+material = SubResource("ShaderMaterial_c8k1s")
 texture = ExtResource("2_73j8v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=858835018]

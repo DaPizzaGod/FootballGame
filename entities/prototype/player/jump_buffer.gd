@@ -1,7 +1,7 @@
 class_name JumpBuffer
 extends Node
 
-@export_custom(PROPERTY_HINT_INPUT_NAME, 'show_builtin') var input_name: StringName
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var input_name: StringName
 @export_range(0,0.5) var buffer_time: float
 
 var _buffer_timer: float = 0.0
